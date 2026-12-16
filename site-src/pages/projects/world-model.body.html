@@ -8,7 +8,7 @@
       <div><span class="label">Title</span><h1 class="name">World model</h1></div>
       <span>runs in simulation on the G1</span>
     </div>
-    <div class="titleblock__cell"><span class="label">Robot</span><span>Unitree G1</span></div><div class="titleblock__cell"><span class="label">Team</span><span>PHARE, student humanoid team</span></div><div class="titleblock__cell"><span class="label">Stack</span><span>PyTorch · DINOv2 · MuJoCo</span></div><div class="titleblock__cell"><span class="label">Date</span><span>2026</span></div>
+    <div class="titleblock__cell"><span class="label">Robot</span><span>Unitree G1</span></div><div class="titleblock__cell"><span class="label">Team</span><span>PHARE, student association in humanoid robotics</span></div><div class="titleblock__cell"><span class="label">Stack</span><span>PyTorch · DINOv2 · MuJoCo</span></div><div class="titleblock__cell"><span class="label">Date</span><span>2026</span></div>
   </header>
 
   <p class="article-lead">A humanoid that imagines where each path leads before it picks one.</p>
@@ -19,10 +19,13 @@
     <figure>
       <div class="media"><video autoplay muted loop playsinline poster="../assets/documents/WorldModel/world-model-poster.jpg"><source src="../assets/documents/WorldModel/world-model.mp4" type="video/mp4"></video></div>
     </figure>
+    <h2>The hackathon</h2>
+    <p>The project started at the Humanoid Defense Robot Hackathon, organised by the Agence de l'innovation de défense (AID) and Artefact Adopt AI at the Grand Palais in Paris, in December 2026. I worked with PHARE, a student association working on humanoid robotics. The team was in the track on navigation and mobility in hostile terrain. The course simulated a battlefield with rubble, trenches and unstable slopes, with no GPS and no beacons, a "GNSS-denied" environment.</p>
     <h2>What I built</h2>
-    <p>I started from <a href="https://arxiv.org/abs/2609.19863">Feel-WM</a>, a paper from Seoul National University published in September 2026. I re-implemented the model and brought it to a humanoid, the Unitree G1. I also changed one of its heads. In my version it predicts where the robot will end up.</p>
+    <p>I started from <a href="https://arxiv.org/abs/2609.19863">Feel-WM</a>, a paper from Seoul National University published in September 2026. Feel-WM is a navigation world model. A frozen DINOv2 encoder turns camera images into tokens, FiLM injects the action and the robot's proprioceptive state, and a transformer predicts the future tokens, the next proprioceptive state and a failure risk. A CEM planner samples candidate paths and uses these predictions to choose one.</p>
+    <p>I re-implemented the model and brought it to a humanoid, the Unitree G1, in simulation. What changed is the evaluation. Instead of comparing a predicted image, we evaluate the prediction in position. For each path, the model predicts where the robot will end up and what it will feel along the way. The planner can then compare two directions before the robot takes a step.</p>
     <h2>Where it stands</h2>
-    <p>The model runs on the G1 in simulation, in MuJoCo. I built it with the PHARE team for a humanoid robot hackathon at the Grand Palais in Paris, in December 2026. The next step is the real robot.</p>
+    <p>Today the model runs on the G1 in simulation, in MuJoCo. The walking policy is Unitree's motion.pt. The world model does not decide how to walk. It chooses where to go.</p>
   </article>
 
   <nav class="pager" aria-label="Other sheets">
