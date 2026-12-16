@@ -50,7 +50,6 @@ Both were intentionally NOT installed. See `docs/decisions/0001-baseline.md`.
   generated-site freshness and a small unittest suite only.
 - `tools/` outputs are not reproducible in CI (opencv/scipy/ffmpeg are not
   installed there); only `build_site.py` and `test_site.py` are stdlib-only.
-- `site/assets/img/og.png` is referenced but not committed yet.
 - `site-src/pages/*.body.html` still contain long single-line paragraphs; the
   generator preserves them verbatim rather than reformatting (no HTML formatter).
 

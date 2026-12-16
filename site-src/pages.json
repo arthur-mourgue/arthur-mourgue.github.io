@@ -1,12 +1,15 @@
 {
   "css_version": "60",
   "js_version": "18",
+  "site_url": "https://arthurmourgue.com",
+  "site_name": "Arthur Mourgue",
+  "default_og_image": "assets/img/og.png",
+  "og_image_alt": "Arthur Mourgue, robotics engineer, with the LaMain robot hand drawing",
   "pages": [
     {
       "output": "index.html",
       "title": "Arthur Mourgue, Robotics Engineer in AI and Perception",
       "description": "Robotics engineer in AI and perception. Three years of R&D at Safran, six months in R&D at Capra Robotics, MSc in Robotics at Sorbonne Université (ex-UPMC).",
-      "og_comment": "Social preview: export a 1200x630 screenshot of the hero to assets/img/og.png",
       "og_title": "Arthur Mourgue, Robotics Engineer in AI and Perception",
       "og_description": "I build AI for robots, from training the models to running them on real hardware.",
       "og_image": "assets/img/og.png",

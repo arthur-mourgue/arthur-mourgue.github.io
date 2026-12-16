@@ -22,7 +22,7 @@
 - [ ] Vidéo LePotager (teinte bleue)
 - [ ] Schémas redessinés Capra et Safran
 - [ ] Photo de LaMain sur l'établi
-- [ ] Image de partage `og.png`
+- [x] Image de partage `og.png`
 
 ## LaMain (jusqu'à janvier)
 - [ ] Journal mis à jour à chaque étape

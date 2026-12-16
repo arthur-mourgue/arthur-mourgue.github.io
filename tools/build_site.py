@@ -61,20 +61,37 @@ def render_page(
     if page.get("description"):
         meta_description = f'  <meta name="description" content="{esc(page["description"])}">\n'
 
+    site_url = str(config.get("site_url", "")).rstrip("/")
+    canonical_url = f"{site_url}/" if output == "index.html" else f"{site_url}/{output}"
+
     og_lines = []
     if page.get("og_comment"):
         og_lines.append(f'  <!-- {page["og_comment"]} -->')
     if page.get("og_title"):
+        og_lines.append('  <meta property="og:type" content="website">')
+        if config.get("site_name"):
+            og_lines.append(f'  <meta property="og:site_name" content="{esc(config["site_name"])}">')
+        og_lines.append(f'  <meta property="og:url" content="{esc(canonical_url)}">')
         og_lines.append(f'  <meta property="og:title" content="{esc(page["og_title"])}">')
     if page.get("og_description"):
         og_lines.append(f'  <meta property="og:description" content="{esc(page["og_description"])}">')
-    if page.get("og_image"):
-        og_lines.append(f'  <meta property="og:image" content="{root}{page["og_image"]}">')
+    og_image = page.get("og_image") or config.get("default_og_image")
+    if og_image:
+        image_url = og_image if og_image.startswith(("http://", "https://")) else f"{site_url}/{og_image.lstrip('/')}"
+        og_lines.append(f'  <meta property="og:image" content="{esc(image_url)}">')
+        og_lines.append('  <meta property="og:image:type" content="image/png">')
+        og_lines.append('  <meta property="og:image:width" content="1200">')
+        og_lines.append('  <meta property="og:image:height" content="630">')
+        image_alt = page.get("og_image_alt") or config.get("og_image_alt")
+        if image_alt:
+            og_lines.append(f'  <meta property="og:image:alt" content="{esc(image_alt)}">')
+        og_lines.append('  <meta name="twitter:card" content="summary_large_image">')
     og_tags = "".join(line + "\n" for line in og_lines)
 
     tokens = {
         "title": esc(page["title"]),
         "meta_description": meta_description,
+        "canonical_url": esc(canonical_url),
         "og_tags": og_tags,
         "root": root,
         "css_version": str(config["css_version"]),

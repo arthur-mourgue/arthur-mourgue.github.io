@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import html
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -54,6 +55,19 @@ class GeneratedSiteTest(unittest.TestCase):
                     continue
                 with self.subTest(page=path, ref=url):
                     self.assertTrue((base / clean).exists(), f"{path}: broken reference {url}")
+
+    def test_og_image_is_absolute_and_1200x630(self) -> None:
+        for path, text in self.pages.items():
+            with self.subTest(page=path):
+                match = re.search(r'<meta property="og:image" content="([^"]+)"', text)
+                self.assertIsNotNone(match, f"{path} is missing og:image")
+                url = match.group(1)
+                self.assertTrue(url.startswith("https://arthurmourgue.com/"), f"{path}: og:image is not absolute")
+                asset = build_site.PROJECT_ROOT / "site" / url.removeprefix("https://arthurmourgue.com/")
+                self.assertTrue(asset.is_file(), f"{path}: og:image file is missing")
+                data = asset.read_bytes()[:24]
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n", f"{asset} is not a PNG")
+                self.assertEqual(struct.unpack(">II", data[16:24]), (1200, 630))
 
     def test_no_file_scheme(self) -> None:
         for path, text in self.pages.items():
