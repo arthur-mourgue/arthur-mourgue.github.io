@@ -1,5 +1,5 @@
 {
-  "css_version": "56",
+  "css_version": "57",
   "js_version": "17",
   "pages": [
     {
@@ -11,6 +11,14 @@
       "og_description": "I build AI for robots, from training the models to running them on real hardware.",
       "og_image": "assets/img/og.png",
       "body": "index.body.html"
+    },
+    {
+      "output": "projects/world-model.html",
+      "title": "World model, Arthur Mourgue",
+      "description": "A humanoid that imagines where each path leads before it picks one.",
+      "og_title": "World model, Arthur Mourgue",
+      "og_description": "A humanoid that imagines where each path leads before it picks one.",
+      "body": "projects/world-model.body.html"
     },
     {
       "output": "projects/lamain.html",

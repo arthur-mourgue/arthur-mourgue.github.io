@@ -1,0 +1,32 @@
+
+  <nav class="topbar" aria-label="Sheets">
+    <a href="../index.html#work">← Work</a>
+  </nav>
+
+  <header class="titleblock">
+    <div class="titleblock__head">
+      <div><span class="label">Title</span><h1 class="name">World model</h1></div>
+      <span>runs in simulation on the G1</span>
+    </div>
+    <div class="titleblock__cell"><span class="label">Robot</span><span>Unitree G1</span></div><div class="titleblock__cell"><span class="label">Team</span><span>PHARE, student humanoid team</span></div><div class="titleblock__cell"><span class="label">Stack</span><span>PyTorch · DINOv2 · MuJoCo</span></div><div class="titleblock__cell"><span class="label">Date</span><span>2026</span></div>
+  </header>
+
+  <p class="article-lead">A humanoid that imagines where each path leads before it picks one.</p>
+
+  <article class="prose">
+    <h2>The idea</h2>
+    <p>A world model predicts what happens next if the robot takes an action. The robot can compare several paths this way, and pick one before it takes a step.</p>
+    <figure>
+      <div class="media"><img src="../assets/documents/WorldModel/world-model.gif" alt="The humanoid robot in simulation with several imagined paths drawn ahead of it and one highlighted in blue"></div>
+    </figure>
+    <h2>What I built</h2>
+    <p>I started from <a href="https://arxiv.org/abs/2609.19863">Feel-WM</a>, a paper from Seoul National University published in September 2026. I re-implemented the model and brought it to a humanoid, the Unitree G1. I also changed one of its heads. In my version it predicts where the robot will end up.</p>
+    <h2>Where it stands</h2>
+    <p>The model runs on the G1 in simulation, in MuJoCo. I built it with the PHARE team for a humanoid robot hackathon at the Grand Palais in Paris, in December 2026. The next step is the real robot.</p>
+  </article>
+
+  <nav class="pager" aria-label="Other sheets">
+    <span></span>
+    <a href="../index.html#work">← Work</a>
+    <a href="lepotager.html">Sheet 02 · LePotager</a>
+  </nav>

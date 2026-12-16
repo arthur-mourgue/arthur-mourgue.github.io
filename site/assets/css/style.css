@@ -506,6 +506,10 @@ body::after {
 /* ---------- Responsive ---------- */
 @media (min-width: 961px) {
   .intro h1 { font-size: clamp(1.3125rem, 2vw, 1.8125rem); }
+  /* Mirror every other sheet so the eye zig-zags down the work list. */
+  .sheet--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); }
+  .sheet--flip figure { order: 1; }
+  .sheet--flip .sheet__text { order: 2; }
 }
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
