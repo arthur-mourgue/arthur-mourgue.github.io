@@ -287,7 +287,7 @@ body::after {
 }
 /* z-index: 1 keeps the hand above the reactive background (body::before, z-index -1),
    so the crosses show through the drawing's empty gaps but never through its strokes. */
-.hand { position: relative; z-index: 1; isolation: isolate; aspect-ratio: 588 / 580; }
+.hand { position: relative; z-index: 1; isolation: isolate; aspect-ratio: 1194 / 1240; }
 
 /* Opaque backing under the ink, masked by a slightly dilated copy of the drawing.
    The strokes are thin anti-aliased ink: once scaled they are semi-transparent, so
@@ -298,8 +298,8 @@ body::after {
   content: "";
   position: absolute; inset: 0;
   background: var(--paper);
-  -webkit-mask: url("../img/lamain-lines-backing.png") center / contain no-repeat;
-          mask: url("../img/lamain-lines-backing.png") center / contain no-repeat;
+  -webkit-mask: url("../img/lamain-lines-backing.png?v=2") center / contain no-repeat;
+          mask: url("../img/lamain-lines-backing.png?v=2") center / contain no-repeat;
 }
 
 /* The drawing is a mask: its colour follows var(--blue).
@@ -310,8 +310,8 @@ body::after {
   position: absolute; inset: 0;
   background: var(--blue);
   background: color-mix(in srgb, var(--blue) 72%, var(--paper));
-  -webkit-mask: url("../img/lamain-lines.png") center / contain no-repeat;
-          mask: url("../img/lamain-lines.png") center / contain no-repeat;
+  -webkit-mask: url("../img/lamain-lines.png?v=2") center / contain no-repeat;
+          mask: url("../img/lamain-lines.png?v=2") center / contain no-repeat;
 }
 .hand__sweep {
   position: absolute; inset: 0;
@@ -333,8 +333,8 @@ body::after {
 .hand__notes .note:nth-of-type(2) { animation-delay: 3s; }
 .hand__notes .note:nth-of-type(3) { animation-delay: 6s; }
 .note circle { fill: var(--blue); }
-.note path { stroke: var(--blue); stroke-width: 1; fill: none; }
-.note text { fill: var(--blue); font: italic 1.1875rem var(--serif); }
+.note path { stroke: var(--blue); stroke-width: 2; fill: none; }
+.note text { fill: var(--blue); font: italic 2.375rem var(--serif); }
 @keyframes turn {
   0%        { opacity: 0; }
   6%, 30%   { opacity: 1; }
