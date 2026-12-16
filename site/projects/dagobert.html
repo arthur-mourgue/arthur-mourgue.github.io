@@ -41,24 +41,24 @@
     <h2>How it works</h2>
     <p>The engineer types a request, for example "take one input, compute the average over five values, and send the result to an output". A local language model turns this sentence into a structured file that lists the processing blocks and how they are connected. The model receives a prompt with a few examples of requests and correct answers before each&nbsp;question.</p>
     <figure>
-      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-02-etape-langage-naturel-vers-yaml.png" alt="A plain-English sentence becomes a structured YAML file listing an input, a mean and an output"></div>
+      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-02-etape-langage-naturel-vers-yaml.png" width="844" height="529" loading="lazy" decoding="async" alt="A plain-English sentence becomes a structured YAML file listing an input, a mean and an output"></div>
     </figure>
     <p>The blocks open in an editor where the engineer can check and edit them. If the model got the request 90% right, the engineer fixes the last 10% by hand instead of asking again.</p>
     <figure>
-      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-03-etape-blocs-editables.png" alt="The chain opens as editable blocks, and the engineer can change them"></div>
+      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-03-etape-blocs-editables.png" width="930" height="597" loading="lazy" decoding="async" alt="The chain opens as editable blocks, and the engineer can change them"></div>
     </figure>
     <p>A Python script turns the blocks into C++ code. To keep the generation simple and safe, I wrote a small C++ library where each type of block is a class. An input, an average or a maximum each has its own class, and each block passes its results to the next one. The script also writes the configuration file that describes the inputs and outputs. The code is cross-compiled for the ARM processor of the OBP and loaded with Safran's configuration&nbsp;software.</p>
     <figure>
-      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-04-etape-cpp-xml-televersement.png" alt="The blocks become XML and C++ code, then the program is loaded on the OBP hardware"></div>
+      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-04-etape-cpp-xml-televersement.png" width="1225" height="623" loading="lazy" decoding="async" alt="The blocks become XML and C++ code, then the program is loaded on the OBP hardware"></div>
     </figure>
     <p>I also built a simple desktop interface that brings the three parts together, with a log window to find errors quickly.</p>
     <figure>
-      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-01-chaine-complete.png" alt="The chain, a sentence becomes editable blocks, then C++ and an XML configuration, then the OBP hardware"></div>
+      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-01-chaine-complete.png" width="1382" height="461" loading="lazy" decoding="async" alt="The chain, a sentence becomes editable blocks, then C++ and an XML configuration, then the OBP hardware"></div>
     </figure>
     <h2>The results</h2>
     <p>The complete chain works, from a sentence to a program running on the OBP.</p>
     <figure>
-      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-05-chaine-semi-complete-mai-2024.png" alt="A semi-complete version of the chain, from the sentence to the generated code, May 2024"></div>
+      <div class="media media--narrow"><img src="../assets/documents/Safran/dagobert-05-chaine-semi-complete-mai-2024.png" width="1333" height="623" loading="lazy" decoding="async" alt="A semi-complete version of the chain, from the sentence to the generated code, May 2024"></div>
     </figure>
     <p>The choice of model made a big difference. A small model gave the right answer only 30 to 40% of the time and took about a minute per request on an office computer. A larger local LLM on a more powerful workstation reached 90 to 95% with a better prompt and answered in 3 to 5&nbsp;seconds.</p>
     <p>This work led to a paper that I co-authored at ETTC 2025, the European Test and Telemetry Conference, where I presented it. The proof of concept supports a small set of blocks and covers one or two of the main uses of the OBP. During the same apprenticeship I also designed FPGA logic for real-time current and voltage acquisition on flight-test equipment.</p>
@@ -71,6 +71,6 @@
     <span></span>
   </nav>
 </main>
-<script src="../assets/js/site.js?v=17" defer></script>
+<script src="../assets/js/site.js?v=18" defer></script>
 </body>
 </html>

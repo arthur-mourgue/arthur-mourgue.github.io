@@ -60,6 +60,32 @@
   targets.forEach(function (el) { observer.observe(el); });
 })();
 
+// Lazy videos: the markup uses preload="none" so offscreen media costs nothing.
+// Play a video only while it is near the viewport, and pause it when it leaves.
+(function () {
+  var videos = document.querySelectorAll("video");
+  if (!videos.length) return;
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach(function (video) {
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var video = entry.target;
+      if (entry.isIntersecting) {
+        var playing = video.play();
+        if (playing && playing.catch) playing.catch(function () {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { rootMargin: "200px 0px" });
+  videos.forEach(function (video) { observer.observe(video); });
+})();
+
 // Ambient touches: every few seconds a soft blue patch lights up the cross
 // grid at a random point in the viewport, then fades. Skipped under
 // prefers-reduced-motion.

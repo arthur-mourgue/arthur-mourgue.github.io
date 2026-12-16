@@ -38,7 +38,7 @@
     <p>Fruits are dropped in a zone. The arm picks one up and places it in a test zone. It presses the fruit three times to measure how firm it is, then sorts it by firmness. The sensor is read by an ESP32 microcontroller, which sends the values to the computer over a serial link. We write them into the dataset next to the camera images.</p>
     <p>The policy is ACT, an imitation learning model available in LeRobot. We trained it on 50 demonstrations, each with camera images and tactile data.</p>
     <figure>
-      <div class="media media--narrow"><img src="../assets/documents/LePotager/sensing.gif" alt="The SO-101 gripper pressing an orange, with the live pressure signal plotted below"></div>
+      <div class="media media--narrow"><video muted loop playsinline preload="none" poster="../assets/documents/LePotager/sensing-poster.jpg" width="400" height="400" aria-label="The SO-101 gripper pressing an orange, with the live pressure signal plotted below"><source src="../assets/documents/LePotager/sensing.mp4" type="video/mp4"></video></div>
     </figure>
     <h2>Why the cameras matter</h2>
     <p>With this kind of model, the view must stay exactly the same between training and use. If a camera moves even a little, the background changes and the policy can fail completely. We used two cameras. One sits on the wrist and moves with the gripper. The other is fixed above the scene and sees everything. It is a RealSense depth camera, and it has to stay perfectly&nbsp;still.</p>
@@ -47,13 +47,13 @@
     <p>The third problem was more interesting. I had read a paper showing that demonstrations of error recovery make a policy more robust. The idea is to show the robot how to correct itself after a mistake. We added many recovery demonstrations. We added too many. In the data, recovering from a mistake became more common than grasping the fruit correctly. The robot learned that behaviour. It kept moving next to the fruit and then coming back, every single&nbsp;time.</p>
     <p>A policy does what the data shows most often. The balance of the demonstrations matters as much as their quality.</p>
     <figure>
-      <div class="media"><img src="../assets/documents/LePotager/fail.gif" alt="The robot moving next to the fruit and coming back instead of grasping it"></div>
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/documents/LePotager/fail-poster.jpg" width="400" height="224" aria-label="The robot moving next to the fruit and coming back instead of grasping it"><source src="../assets/documents/LePotager/fail.mp4" type="video/mp4"></video></div>
     </figure>
     <h2>The result</h2>
     <p>The system worked live, from picking to sorting, and we won the Most Creative Project award. Most other teams built demonstrations such as sorting red cubes or driving a small car. We started from a real problem and thought about it as a product.</p>
     <p>This project is also where LaMain comes from. A single sensor on a gripper could already tell a soft fruit from a firm one. A hand with touch on every finger could do much more.</p>
     <figure>
-      <div class="media"><img src="../assets/documents/LePotager/pipeline.gif" alt="The robot arm picking, pressing and sorting oranges during the hackathon demo"></div>
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/documents/LePotager/pipeline-poster.jpg" width="360" height="202" aria-label="The robot arm picking, pressing and sorting oranges during the hackathon demo"><source src="../assets/documents/LePotager/pipeline.mp4" type="video/mp4"></video></div>
     </figure>
     <p><a href="../assets/documents/LePotager/fullvideolepotager.mp4">Watch the demo</a> or <a href="https://github.com/Arthur-Mourgue/LePotager">read the code</a>.</p>
   </article>
@@ -64,6 +64,6 @@
     <a href="lamain.html">Sheet 03 · LaMain</a>
   </nav>
 </main>
-<script src="../assets/js/site.js?v=17" defer></script>
+<script src="../assets/js/site.js?v=18" defer></script>
 </body>
 </html>

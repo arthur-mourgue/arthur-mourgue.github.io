@@ -45,7 +45,7 @@
     <p>We started from the Amazing Hand architecture and reused its parts where we could. Pollen did real engineering work on it, and reusing parts keeps the cost down. The main difference is the actuation. The Amazing Hand drives each finger with two small servos. We use one servo per finger to save weight, but a single small servo does not have enough torque to hold an object. We moved to larger Feetech servos.</p>
     <p>This is the main trade-off of the project. Small servos are light, so the arm can still lift things, but the hand cannot grip. Large servos grip well, but the hand becomes too heavy for the arm. We are looking for the point where both work. Spreading the two fingers with a single servo also needed a new mechanism, designed by Julien Navet.</p>
     <figure>
-      <div class="media"><img src="../assets/documents/LaMain/lamainv0.gif" alt="The first LaMain prototype, the three-finger hand mounted on a robot, seen moving"></div>
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/documents/LaMain/lamainv0-poster.jpg" width="480" height="480" aria-label="The first LaMain prototype, the three-finger hand mounted on a robot, seen moving"><source src="../assets/documents/LaMain/lamainv0.mp4" type="video/mp4"></video></div>
     </figure>
     <h2>Touch</h2>
     <p>The first tactile sensor is FlexiTac, a flexible piezoresistive sensor that changes resistance when pressed. Later we want to compare it with other tactile skins.</p>
@@ -59,7 +59,7 @@
     <p>The first prototype works, and tactile sensors are now being fitted on the fingertips. Then we can start recording data. The weight and cost above are targets.</p>
     <p>LaMain is designed with Julien Navet, who does the mechanical design. I handle the assembly, the tests, the LeRobot integration and the datasets. I will document every step on this page and on <a href="https://github.com/Arthur-Mourgue/LaMain">GitHub</a>, where the bill of materials and the design files are.</p>
     <figure>
-      <div class="media"><img src="../assets/documents/LaMain/lamain-mouvement.gif" alt="Animation of the LaMain fingers and thumb moving through their range"></div>
+      <div class="media"><video muted loop playsinline preload="none" poster="../assets/documents/LaMain/lamain-mouvement-poster.jpg" width="520" height="386" aria-label="Animation of the LaMain fingers and thumb moving through their range"><source src="../assets/documents/LaMain/lamain-mouvement.mp4" type="video/mp4"></video></div>
     </figure>
   </article>
 
@@ -69,6 +69,6 @@
     <a href="capra.html">Sheet 04 · Capra Robotics</a>
   </nav>
 </main>
-<script src="../assets/js/site.js?v=17" defer></script>
+<script src="../assets/js/site.js?v=18" defer></script>
 </body>
 </html>
