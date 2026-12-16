@@ -510,9 +510,6 @@ body::after {
   .sheet--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); }
   .sheet--flip figure { order: 1; }
   .sheet--flip .sheet__text { order: 2; }
-  /* Gentle scroll snap: each project sheet settles into place as you scroll. */
-  html { scroll-snap-type: y proximity; }
-  .sheet { scroll-snap-align: start; }
 }
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
@@ -541,7 +538,7 @@ body::after {
 
 /* ---------- Motion off ---------- */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; scroll-snap-type: none; }
+  html { scroll-behavior: auto; }
   .hand__sweep { display: none; }
   .hand__notes .note { animation: none; }
   .hand__notes .note:first-of-type { opacity: 1; }
